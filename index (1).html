@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>EduNexa India – ज्ञान से सफलता की नई उड़ान</title>
+<meta name="description" content="EduNexa India – भारत का सबसे बड़ा शिक्षा मंच। Notes, NCERT Solutions, MCQ Tests, Previous Year Papers – सब एक ही जगह।">
+<meta name="keywords" content="CBSE notes, NCERT solutions, state board, MCQ test, previous year papers, Hindi medium, education India">
+<meta property="og:title" content="EduNexa India – ज्ञान से सफलता की नई उड़ान">
+<meta property="og:description" content="अब हर विद्यार्थी की पढ़ाई होगी आसान! Notes, Question Papers, MCQ Tests – सब एक ही जगह।">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --royal: #1A3C8F;
+  --navy:  #0D1B4B;
+  --gold:  #F5A623;
+  --gold-light: #FFF3DC;
+  --white: #FFFFFF;
+  --bg:    #F0F4FF;
+  --bg2:   #E8EEFF;
+  --text:  #0D1B4B;
+  --text2: #3A4A6B;
+  --text3: #6B7A99;
+  --border:#D0D9F0;
+  --card:  #FFFFFF;
+  --shadow: 0 2px 16px rgba(26,60,143,0.10);
+  --shadow-lg: 0 8px 40px rgba(26,60,143,0.16);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --nav-h: 64px;
+  font-size: 16px;
+}
+[data-theme="dark"] {
+  --bg:   #0A0F1E;
+  --bg2:  #111827;
+  --text: #E8EEFF;
+  --text2:#A8B8D8;
+  --text3:#6B7A99;
+  --card: #131B2E;
+  --border:#1E2D50;
+  --shadow: 0 2px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+  --white:#131B2E;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 8px)}
+body{
+  font-family:'Noto Sans Devanagari','Inter',sans-serif;
+  background:var(--bg);color:var(--text);
+  line-height:1.6;min-height:100vh;
+  transition:background .3s,color .3s;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+ul{list-style:none}
+input,select,textarea{font-family:inherit}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:700;line-height:1.25}
+h3{font-size:1.2rem;font-weight:600}
+h4{font-size:1rem;font-weight:600}
+p{color:var(--text2);max-width:65ch}
+.hindi{font-family:'Noto Sans Devanagari',sans-serif}
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+.container{max-width:1200px;margin:0 auto;padding:0 1.25rem}
+.section{padding:4rem 0}
+.section-sm{padding:2.5rem 0}
+.flex{display:flex;align-items:center}
+.flex-wrap{flex-wrap:wrap}
+.gap-1{gap:.5rem}.gap-2{gap:1rem}.gap-3{gap:1.5rem}.gap-4{gap:2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+@media(max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr}}
+.text-center{text-align:center}
+.text-left{text-align:left}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--nav-h);
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:background .3s,box-shadow .3s;
+}
+[data-theme="dark"] .navbar{background:rgba(10,15,30,0.92)}
+.navbar.scrolled{box-shadow:var(--shadow)}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:0 1.25rem;
+  height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.logo{display:flex;align-items:center;gap:.6rem}
+.logo-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--royal),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1.1rem;color:#fff;letter-spacing:-.05em;
+  flex-shrink:0;
+}
+.logo-text{font-weight:800;font-size:1.15rem;color:var(--navy);line-height:1.1}
+[data-theme="dark"] .logo-text{color:var(--text)}
+.logo-text span{color:var(--gold);display:block;font-size:.65rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:.25rem}
+.nav-links a{
+  padding:.4rem .75rem;border-radius:var(--radius-sm);
+  font-size:.88rem;font-weight:500;color:var(--text2);
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a.active{background:var(--bg2);color:var(--royal)}
+.nav-actions{display:flex;align-items:center;gap:.5rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.5rem 1.1rem;border-radius:var(--radius-sm);
+  font-size:.88rem;font-weight:600;transition:all .2s;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--royal);color:#fff}
+.btn-primary:hover{background:var(--navy);transform:translateY(-1px);box-shadow:0 4px 16px rgba(26,60,143,.3)}
+.btn-outline{border:1.5px solid var(--border);color:var(--text2)}
+.btn-outline:hover{border-color:var(--royal);color:var(--royal);background:var(--bg2)}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#e09510;transform:translateY(-1px)}
+.btn-lg{padding:.7rem 1.6rem;font-size:1rem;border-radius:var(--radius)}
+.theme-toggle{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:1.5px solid var(--border);color:var(--text2);
+  transition:all .2s;font-size:1rem;
+}
+.theme-toggle:hover{border-color:var(--royal);color:var(--royal)}
+.hamburger{display:none;width:36px;height:36px;border-radius:var(--radius-sm);border:1.5px solid var(--border);align-items:center;justify-content:center;color:var(--text2)}
+@media(max-width:768px){
+  .nav-links{display:none}.hamburger{display:flex}
+}
+.mobile-menu{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;z-index:999;
+  background:var(--bg);padding:1.5rem;overflow-y:auto;
+  flex-direction:column;gap:.5rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  padding:.8rem 1rem;border-radius:var(--radius-sm);
+  font-weight:500;color:var(--text2);border:1px solid var(--border);
+}
+.mobile-menu a:hover{background:var(--bg2);color:var(--royal)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  padding-top:calc(var(--nav-h) + 3rem);padding-bottom:3rem;
+  background:linear-gradient(160deg,var(--navy) 0%,var(--royal) 60%,#2855B8 100%);
+  position:relative;overflow:hidden;
+  clip-path:polygon(0 0,100% 0,100% 90%,0 100%);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;
+  max-width:1200px;margin:0 auto;padding:0 1.25rem 3rem;
+}
+@media(max-width:768px){.hero-inner{grid-template-columns:1fr;gap:2rem}}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.3);
+  color:var(--gold);padding:.35rem .8rem;border-radius:50px;
+  font-size:.8rem;font-weight:600;margin-bottom:1.25rem;
+}
+.hero h1{color:#fff;margin-bottom:.75rem}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:rgba(255,255,255,.8);max-width:52ch;margin-bottom:1.75rem;font-size:1.05rem}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.hero-visual{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--radius);padding:1.5rem;
+  backdrop-filter:blur(8px);
+}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:1.25rem}
+.stat-box{text-align:center;padding:1rem;background:rgba(255,255,255,.06);border-radius:var(--radius-sm)}
+.stat-num{font-size:1.6rem;font-weight:800;color:var(--gold);display:block}
+.stat-label{font-size:.78rem;color:rgba(255,255,255,.7);font-family:'Inter',sans-serif}
+.hero-quick{
+  background:rgba(255,255,255,.95);border-radius:var(--radius-sm);
+  padding:1.25rem;
+}
+[data-theme="dark"] .hero-quick{background:var(--card)}
+.hero-quick h4{color:var(--navy);margin-bottom:.8rem;font-size:.9rem}
+[data-theme="dark"] .hero-quick h4{color:var(--text)}
+.quick-select{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.75rem}
+.quick-select select{
+  padding:.5rem .6rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-size:.82rem;color:var(--text2);background:var(--bg);
+  appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7A99' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .5rem center;padding-right:1.6rem;
+  cursor:pointer;
+}
+.quick-select select:focus{outline:none;border-color:var(--royal)}
+
+/* ============================================================
+   SEARCH BAR
+   ============================================================ */
+.search-section{
+  margin-top:-2rem;position:relative;z-index:10;
+  margin-bottom:2rem;
+}
+.search-box{
+  background:var(--card);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow-lg);
+  display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;
+}
+.search-input-wrap{
+  flex:1;min-width:220px;position:relative;
+}
+.search-input-wrap input{
+  width:100%;padding:.7rem 1rem .7rem 2.75rem;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-size:.95rem;color:var(--text);background:var(--bg);
+  transition:border-color .2s;
+}
+.search-input-wrap input:focus{outline:none;border-color:var(--royal)}
+.search-icon{
+  position:absolute;left:.8rem;top:50%;transform:translateY(-50%);
+  color:var(--text3);font-size:1rem;pointer-events:none;
+}
+.search-box select{
+  padding:.7rem 2rem .7rem .75rem;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-size:.88rem;color:var(--text2);background:var(--bg);
+  appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7A99' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .5rem center;
+  cursor:pointer;
+}
+.search-box select:focus{outline:none;border-color:var(--royal)}
+
+/* ============================================================
+   SECTION HEADERS
+   ============================================================ */
+.sec-head{margin-bottom:2.25rem}
+.sec-head p{margin-top:.5rem;font-size:1.05rem}
+.tag{
+  display:inline-block;padding:.25rem .7rem;border-radius:50px;
+  font-size:.75rem;font-weight:600;letter-spacing:.04em;
+  background:var(--gold-light);color:#9A6500;margin-bottom:.5rem;
+  font-family:'Inter',sans-serif;
+}
+[data-theme="dark"] .tag{background:rgba(245,166,35,.15);color:var(--gold)}
+.view-all{
+  display:inline-flex;align-items:center;gap:.35rem;
+  color:var(--royal);font-weight:600;font-size:.88rem;
+  padding:.35rem .75rem;border-radius:var(--radius-sm);
+  transition:background .2s;margin-top:1.5rem;
+}
+.view-all:hover{background:var(--bg2)}
+
+/* ============================================================
+   BOARD CHIPS
+   ============================================================ */
+.board-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.chip{
+  padding:.4rem .9rem;border-radius:50px;font-size:.82rem;font-weight:600;
+  border:1.5px solid var(--border);color:var(--text2);cursor:pointer;
+  transition:all .2s;font-family:'Inter',sans-serif;
+  background:var(--card);
+}
+.chip:hover,.chip.active{background:var(--royal);color:#fff;border-color:var(--royal)}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.4rem;
+  transition:all .25s;position:relative;overflow:hidden;
+}
+.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);border-color:var(--royal)}
+.card-icon{
+  width:48px;height:48px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:1rem;flex-shrink:0;
+}
+.card-badge{
+  display:inline-block;padding:.2rem .6rem;border-radius:50px;
+  font-size:.72rem;font-weight:600;font-family:'Inter',sans-serif;
+  margin-bottom:.5rem;
+}
+.badge-blue{background:#EEF2FF;color:var(--royal)}
+.badge-green{background:#ECFDF5;color:#065F46}
+.badge-red{background:#FEF2F2;color:#991B1B}
+.badge-gold{background:var(--gold-light);color:#9A6500}
+.badge-purple{background:#F5F3FF;color:#5B21B6}
+[data-theme="dark"] .badge-blue{background:rgba(26,60,143,.2);color:#93A8F4}
+[data-theme="dark"] .badge-green{background:rgba(6,95,70,.2);color:#6EE7B7}
+[data-theme="dark"] .badge-red{background:rgba(153,27,27,.2);color:#FCA5A5}
+[data-theme="dark"] .badge-gold{background:rgba(245,166,35,.15);color:var(--gold)}
+[data-theme="dark"] .badge-purple{background:rgba(91,33,182,.2);color:#C4B5FD}
+.card h3{margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.88rem;color:var(--text3);max-width:none}
+.card-meta{
+  display:flex;align-items:center;gap:.75rem;margin-top:.9rem;
+  font-size:.78rem;color:var(--text3);flex-wrap:wrap;
+  font-family:'Inter',sans-serif;
+}
+.card-meta span{display:flex;align-items:center;gap:.25rem}
+.card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--border);
+}
+.btn-sm{
+  padding:.35rem .8rem;border-radius:var(--radius-sm);
+  font-size:.8rem;font-weight:600;transition:all .2s;
+  display:inline-flex;align-items:center;gap:.3rem;
+}
+.btn-sm.primary{background:var(--royal);color:#fff}
+.btn-sm.primary:hover{background:var(--navy)}
+.btn-sm.outline{border:1.5px solid var(--border);color:var(--text2)}
+.btn-sm.outline:hover{border-color:var(--royal);color:var(--royal);background:var(--bg2)}
+.bookmark-btn{
+  width:30px;height:30px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+  border:1.5px solid var(--border);color:var(--text3);font-size:.9rem;
+  transition:all .2s;
+}
+.bookmark-btn:hover,.bookmark-btn.saved{border-color:var(--gold);color:var(--gold)}
+
+/* Subject category cards */
+.subject-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;text-align:center;cursor:pointer;transition:all .25s;
+}
+.subject-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--royal)}
+.subject-icon{font-size:2.2rem;margin-bottom:.75rem}
+.subject-card h3{font-size:1rem;color:var(--text);margin-bottom:.25rem}
+.subject-card p{font-size:.8rem;color:var(--text3)}
+
+/* ============================================================
+   EXAM PREP SECTION
+   ============================================================ */
+.exam-grid{display:grid;grid-template-columns:1fr 2fr;gap:1.5rem;align-items:start}
+@media(max-width:768px){.exam-grid{grid-template-columns:1fr}}
+.exam-sidebar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.exam-sidebar-header{background:linear-gradient(135deg,var(--royal),var(--navy));padding:1.25rem;color:#fff}
+.exam-sidebar-header h3{color:#fff;margin-bottom:.25rem}
+.exam-sidebar-header p{color:rgba(255,255,255,.75);font-size:.85rem;max-width:none}
+.exam-list{padding:.5rem}
+.exam-item{
+  display:flex;align-items:center;gap:.75rem;padding:.75rem;
+  border-radius:var(--radius-sm);cursor:pointer;transition:background .2s;
+}
+.exam-item:hover{background:var(--bg2)}
+.exam-item-icon{
+  width:36px;height:36px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.exam-item-text h4{font-size:.88rem;color:var(--text);margin-bottom:.1rem}
+.exam-item-text p{font-size:.77rem;color:var(--text3);max-width:none}
+
+/* ============================================================
+   MCQ TEST INTERFACE
+   ============================================================ */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--card);border-radius:var(--radius);
+  width:100%;max-width:680px;max-height:90vh;overflow-y:auto;
+  box-shadow:var(--shadow-lg);
+}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:var(--card);z-index:1;
+}
+.modal-header h3{color:var(--text);font-size:1.1rem}
+.modal-close{
+  width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text3);font-size:1rem;transition:all .2s;
+}
+.modal-close:hover{border-color:red;color:red}
+.modal-body{padding:1.5rem}
+.quiz-timer{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--bg2);border-radius:var(--radius-sm);
+  padding:.75rem 1rem;margin-bottom:1.25rem;
+}
+.timer-display{font-size:1.3rem;font-weight:800;color:var(--royal);font-family:'Inter',sans-serif}
+.timer-display.urgent{color:#DC2626}
+.quiz-progress{font-size:.83rem;color:var(--text3);font-family:'Inter',sans-serif}
+.question-nav{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.q-btn{
+  width:32px;height:32px;border-radius:var(--radius-sm);border:1.5px solid var(--border);
+  font-size:.78rem;font-weight:600;color:var(--text2);transition:all .15s;cursor:pointer;
+  background:var(--bg);
+}
+.q-btn.answered{background:var(--royal);border-color:var(--royal);color:#fff}
+.q-btn.marked{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.q-btn.current{border-color:var(--royal);color:var(--royal)}
+.question-text{font-size:1.05rem;font-weight:600;color:var(--text);margin-bottom:1rem;line-height:1.5}
+.options{display:grid;gap:.6rem;margin-bottom:1.25rem}
+.option{
+  display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  cursor:pointer;transition:all .2s;
+}
+.option:hover{border-color:var(--royal);background:var(--bg2)}
+.option.selected{border-color:var(--royal);background:#EEF2FF}
+[data-theme="dark"] .option.selected{background:rgba(26,60,143,.2)}
+.option.correct{border-color:#059669;background:#ECFDF5}
+.option.wrong{border-color:#DC2626;background:#FEF2F2}
+[data-theme="dark"] .option.correct{background:rgba(5,150,105,.15)}
+[data-theme="dark"] .option.wrong{background:rgba(220,38,38,.15)}
+.option-label{
+  width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:700;flex-shrink:0;font-family:'Inter',sans-serif;
+}
+.option.selected .option-label{background:var(--royal);border-color:var(--royal);color:#fff}
+.quiz-actions{display:flex;gap:.75rem;justify-content:space-between;flex-wrap:wrap}
+.result-box{text-align:center;padding:2rem}
+.result-score{font-size:4rem;font-weight:800;color:var(--royal);font-family:'Inter',sans-serif}
+.result-label{color:var(--text2);font-size:1rem;margin-bottom:1.5rem}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+.r-stat{background:var(--bg2);border-radius:var(--radius-sm);padding:1rem;text-align:center}
+.r-stat-num{font-size:1.5rem;font-weight:800;font-family:'Inter',sans-serif}
+.r-stat-label{font-size:.78rem;color:var(--text3)}
+
+/* ============================================================
+   FEATURES STRIP
+   ============================================================ */
+.features-strip{background:linear-gradient(135deg,var(--navy),var(--royal));padding:3.5rem 0}
+.features-strip .container{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+@media(max-width:768px){.features-strip .container{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.features-strip .container{grid-template-columns:1fr}}
+.feature-item{text-align:center;color:#fff;padding:1rem}
+.feature-item .icon{font-size:2rem;margin-bottom:.75rem}
+.feature-item h3{color:#fff;font-size:1rem;margin-bottom:.3rem}
+.feature-item p{color:rgba(255,255,255,.7);font-size:.83rem;max-width:none}
+
+/* ============================================================
+   ANNOUNCEMENTS
+   ============================================================ */
+.announce-ticker{
+  background:var(--gold);color:var(--navy);
+  padding:.5rem 0;overflow:hidden;white-space:nowrap;
+}
+.ticker-inner{
+  display:inline-flex;animation:ticker 25s linear infinite;gap:3rem;
+}
+.ticker-inner span{font-size:.85rem;font-weight:600;padding:0 1rem}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.announce-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(max-width:600px){.announce-cards{grid-template-columns:1fr}}
+.announce-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.1rem;display:flex;gap:.9rem;align-items:flex-start;
+  transition:all .2s;
+}
+.announce-card:hover{box-shadow:var(--shadow);border-color:var(--royal)}
+.a-icon{font-size:1.5rem;flex-shrink:0;margin-top:.1rem}
+.a-title{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:.2rem}
+.a-desc{font-size:.8rem;color:var(--text3)}
+.a-date{font-size:.74rem;color:var(--text3);font-family:'Inter',sans-serif;margin-top:.35rem}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials{background:var(--bg2)}
+.testimonial-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;position:relative;
+}
+.quote-mark{font-size:3rem;color:var(--royal);opacity:.15;position:absolute;top:.75rem;right:1rem;line-height:1;font-family:serif}
+.t-text{font-size:.92rem;color:var(--text2);line-height:1.7;margin-bottom:1rem}
+.t-author{display:flex;align-items:center;gap:.75rem}
+.t-avatar{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:#fff;font-size:.9rem;flex-shrink:0;
+}
+.t-name{font-size:.88rem;font-weight:600;color:var(--text)}
+.t-info{font-size:.78rem;color:var(--text3);font-family:'Inter',sans-serif}
+.stars{color:var(--gold);font-size:.85rem;margin-bottom:.5rem}
+
+/* ============================================================
+   PROGRESS TRACKER
+   ============================================================ */
+.progress-section{background:linear-gradient(160deg,var(--navy),var(--royal));padding:4rem 0}
+.progress-inner{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:768px){.progress-inner{grid-template-columns:1fr}}
+.progress-text h2{color:#fff;margin-bottom:.75rem}
+.progress-text p{color:rgba(255,255,255,.8)}
+.progress-visual{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1.5rem}
+.prog-item{margin-bottom:1.1rem}
+.prog-item:last-child{margin-bottom:0}
+.prog-label{display:flex;justify-content:space-between;margin-bottom:.4rem}
+.prog-label span{font-size:.85rem;color:rgba(255,255,255,.8)}
+.prog-label strong{font-size:.85rem;color:var(--gold);font-family:'Inter',sans-serif}
+.prog-bar{height:8px;background:rgba(255,255,255,.12);border-radius:50px;overflow:hidden}
+.prog-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--gold),#FFC55A);transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{background:var(--navy);color:rgba(255,255,255,.8);padding:3.5rem 0 0}
+[data-theme="dark"] .footer{background:#06091A}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand .logo-text{color:#fff}
+.footer-brand p{font-size:.85rem;margin-top:.75rem;line-height:1.7;color:rgba(255,255,255,.65)}
+.footer-col h4{color:#fff;font-size:.9rem;margin-bottom:.9rem}
+.footer-col ul li{margin-bottom:.5rem}
+.footer-col ul li a{font-size:.83rem;color:rgba(255,255,255,.6);transition:color .2s}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.08);
+  padding:1.25rem 0;text-align:center;
+  font-size:.8rem;color:rgba(255,255,255,.45);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
+}
+.social-links{display:flex;gap:.5rem}
+.social-link{
+  width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.6);font-size:.85rem;transition:all .2s;
+}
+.social-link:hover{background:var(--royal);border-color:var(--royal);color:#fff}
+
+/* ============================================================
+   MODAL – REGISTER/LOGIN
+   ============================================================ */
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--text2);margin-bottom:.4rem}
+.form-group input,.form-group select{
+  width:100%;padding:.65rem .9rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-size:.9rem;color:var(--text);background:var(--bg);transition:border-color .2s;
+}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--royal)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:480px){.form-row{grid-template-columns:1fr}}
+.form-info{font-size:.8rem;color:var(--text3);text-align:center;margin-top:.75rem}
+.form-info a{color:var(--royal);font-weight:600}
+.form-divider{text-align:center;position:relative;margin:1rem 0}
+.form-divider::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:var(--border)}
+.form-divider span{position:relative;background:var(--card);padding:0 .75rem;font-size:.8rem;color:var(--text3)}
+.alert{padding:.7rem 1rem;border-radius:var(--radius-sm);font-size:.85rem;margin-bottom:1rem}
+.alert-info{background:#EEF2FF;color:var(--royal);border:1px solid #C7D2FE}
+[data-theme="dark"] .alert-info{background:rgba(26,60,143,.2);border-color:rgba(26,60,143,.4)}
+
+/* ============================================================
+   TOAST NOTIFICATIONS
+   ============================================================ */
+.toast-container{position:fixed;bottom:1.5rem;right:1.5rem;z-index:3000;display:flex;flex-direction:column;gap:.5rem}
+.toast{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:.85rem 1.1rem;box-shadow:var(--shadow-lg);font-size:.88rem;color:var(--text);
+  display:flex;align-items:center;gap:.6rem;min-width:220px;max-width:320px;
+  animation:slideIn .3s ease;
+}
+.toast.success{border-left:3px solid #059669}
+.toast.error{border-left:3px solid #DC2626}
+.toast.info{border-left:3px solid var(--royal)}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes fadeOut{to{opacity:0;transform:translateX(100%)}}
+
+/* ============================================================
+   DASHBOARD (simulated)
+   ============================================================ */
+.dashboard-section{background:var(--bg)}
+.dash-tabs{display:flex;gap:.35rem;border-bottom:2px solid var(--border);margin-bottom:1.5rem}
+.dash-tab{
+  padding:.6rem 1.1rem;font-size:.88rem;font-weight:600;color:var(--text3);
+  border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;transition:all .2s;
+}
+.dash-tab.active{color:var(--royal);border-bottom-color:var(--royal)}
+.dash-panel{display:none}
+.dash-panel.active{display:block}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+@media(max-width:768px){.dash-stats{grid-template-columns:repeat(2,1fr)}}
+.dash-stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem}
+.dash-stat-num{font-size:1.8rem;font-weight:800;color:var(--royal);font-family:'Inter',sans-serif}
+.dash-stat-label{font-size:.8rem;color:var(--text3);margin-top:.2rem}
+.dash-stat-icon{font-size:1.5rem;margin-bottom:.5rem}
+
+/* ============================================================
+   SCROLL TO TOP
+   ============================================================ */
+.scroll-top{
+  position:fixed;bottom:5rem;right:1.5rem;z-index:500;
+  width:42px;height:42px;border-radius:50%;background:var(--royal);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  box-shadow:0 4px 16px rgba(26,60,143,.35);opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;
+}
+.scroll-top.visible{opacity:1;pointer-events:auto}
+.scroll-top:hover{transform:translateY(-2px)}
+
+/* ============================================================
+   SKELETON LOADER
+   ============================================================ */
+.skeleton{background:linear-gradient(90deg,var(--border) 25%,var(--bg2) 50%,var(--border) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:var(--radius-sm)}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.demo-badge{
+  position:fixed;top:calc(var(--nav-h) + .5rem);left:50%;transform:translateX(-50%);
+  background:var(--gold);color:var(--navy);padding:.3rem .9rem;border-radius:50px;
+  font-size:.75rem;font-weight:700;z-index:999;font-family:'Inter',sans-serif;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+hr.divider{border:none;border-top:1px solid var(--border);margin:0}
+</style>
+</head>
+<body>
+
+<!-- DEMO INDICATOR -->
+<div class="demo-badge">🎓 DEMO — EduNexa India</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="ऊपर जाएं">↑</button>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="मुख्य नेविगेशन">
+  <div class="nav-inner">
+    <a href="#" class="logo" aria-label="EduNexa India होम">
+      <div class="logo-mark">EN</div>
+      <div class="logo-text">
+        EduNexa India
+        <span>ज्ञान से सफलता की नई उड़ान</span>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="साइट नेविगेशन">
+      <a href="#courses" class="active">कोर्स</a>
+      <a href="#materials">अध्ययन सामग्री</a>
+      <a href="#quiz">MCQ टेस्ट</a>
+      <a href="#announcements">सूचनाएं</a>
+      <a href="#about">हमारे बारे में</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="डार्क/लाइट मोड">🌙</button>
+      <button class="btn btn-outline" onclick="openModal('loginModal')">लॉगिन</button>
+      <button class="btn btn-primary" onclick="openModal('registerModal')">रजिस्टर</button>
+      <button class="hamburger" id="hamburger" aria-label="मेनू खोलें" onclick="toggleMobile()">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="मोबाइल मेनू">
+  <a href="#courses" onclick="toggleMobile()">📚 कोर्स</a>
+  <a href="#materials" onclick="toggleMobile()">📄 अध्ययन सामग्री</a>
+  <a href="#quiz" onclick="toggleMobile()">✏️ MCQ टेस्ट</a>
+  <a href="#announcements" onclick="toggleMobile()">📢 सूचनाएं</a>
+  <a href="#about" onclick="toggleMobile()">ℹ️ हमारे बारे में</a>
+  <div style="display:flex;gap:.5rem;margin-top:.5rem">
+    <button class="btn btn-outline" style="flex:1" onclick="openModal('loginModal');toggleMobile()">लॉगिन</button>
+    <button class="btn btn-primary" style="flex:1" onclick="openModal('registerModal');toggleMobile()">रजिस्टर</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     ANNOUNCEMENT TICKER
+     ============================================================ -->
+<div class="announce-ticker" role="marquee" aria-live="off" style="margin-top:64px">
+  <div class="ticker-inner">
+    <span>🔔 CBSE Board Exam 2025 की तैयारी अभी शुरू करें!</span>
+    <span>📚 Class 10 और 12 के नए Sample Papers उपलब्ध हैं</span>
+    <span>🏆 Daily Quiz में भाग लें और अपनी रैंक जानें</span>
+    <span>📥 1000+ Free PDF Notes डाउनलोड करें</span>
+    <span>🎯 State Board परीक्षा की तैयारी के लिए Special Notes</span>
+    <span>🔔 CBSE Board Exam 2025 की तैयारी अभी शुरू करें!</span>
+    <span>📚 Class 10 और 12 के नए Sample Papers उपलब्ध हैं</span>
+    <span>🏆 Daily Quiz में भाग लें और अपनी रैंक जानें</span>
+    <span>📥 1000+ Free PDF Notes डाउनलोड करें</span>
+    <span>🎯 State Board परीक्षा की तैयारी के लिए Special Notes</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" aria-labelledby="heroHeading">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">🇮🇳 All India Education Platform</div>
+      <h1 id="heroHeading" class="hindi">
+        अब हर विद्यार्थी की<br><em>पढ़ाई होगी आसान!</em>
+      </h1>
+      <p class="hindi">Notes, Question Papers, MCQ Tests और Exam Preparation – सब एक ही जगह। India के सभी 36 Boards के लिए।</p>
+      <div class="hero-actions">
+        <button class="btn btn-gold btn-lg" onclick="document.getElementById('materials').scrollIntoView({behavior:'smooth'})">
+          📚 अध्ययन शुरू करें
+        </button>
+        <button class="btn btn-lg" style="border:1.5px solid rgba(255,255,255,.4);color:#fff;background:transparent" onclick="openModal('quizModal')">
+          ✏️ Free Test दें
+        </button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-stats">
+        <div class="stat-box"><span class="stat-num">50K+</span><span class="stat-label">Study Materials</span></div>
+        <div class="stat-box"><span class="stat-num">36</span><span class="stat-label">State Boards</span></div>
+        <div class="stat-box"><span class="stat-num">5L+</span><span class="stat-label">Students</span></div>
+        <div class="stat-box"><span class="stat-num">1000+</span><span class="stat-label">MCQ Tests</span></div>
+      </div>
+      <div class="hero-quick">
+        <h4 class="hindi">📍 अपनी कक्षा चुनें और पढ़ाई शुरू करें</h4>
+        <div class="quick-select">
+          <select id="qs-state" onchange="filterContent('state',this.value)" aria-label="राज्य चुनें">
+            <option value="">राज्य चुनें</option>
+            <option>उत्तर प्रदेश</option><option>मध्य प्रदेश</option>
+            <option>राजस्थान</option><option>महाराष्ट्र</option>
+            <option>बिहार</option><option>गुजरात</option>
+            <option>पश्चिम बंगाल</option><option>तमिलनाडु</option>
+            <option>कर्नाटक</option><option>दिल्ली</option>
+            <option>हरियाणा</option><option>पंजाब</option>
+            <option>झारखंड</option><option>छत्तीसगढ़</option>
+            <option>ओडिशा</option><option>केरल</option>
+          </select>
+          <select id="qs-board" aria-label="बोर्ड चुनें">
+            <option value="">Board चुनें</option>
+            <option>CBSE</option><option>ICSE / ISC</option>
+            <option>UP Board</option><option>MP Board</option>
+            <option>Rajasthan Board</option><option>Maharashtra Board</option>
+            <option>Bihar Board</option><option>Gujarat Board</option>
+          </select>
+          <select id="qs-class" aria-label="कक्षा चुनें">
+            <option value="">Class चुनें</option>
+            <option>Class 1</option><option>Class 2</option>
+            <option>Class 3</option><option>Class 4</option>
+            <option>Class 5</option><option>Class 6</option>
+            <option>Class 7</option><option>Class 8</option>
+            <option>Class 9</option><option>Class 10</option>
+            <option>Class 11</option><option>Class 12</option>
+          </select>
+          <select id="qs-stream" aria-label="स्ट्रीम चुनें">
+            <option value="">Stream</option>
+            <option>Science</option>
+            <option>Commerce</option>
+            <option>Arts / Humanities</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="quickSearch()">🔍 अध्ययन सामग्री खोजें</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SEARCH
+     ============================================================ -->
+<div class="container search-section">
+  <div class="search-box" role="search">
+    <div class="search-input-wrap" style="flex:2">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="mainSearch" placeholder="Notes, Chapter, Subject, Board खोजें..." aria-label="अध्ययन सामग्री खोजें" autocomplete="off" oninput="liveSearch(this.value)">
+    </div>
+    <select aria-label="Subject फ़िल्टर">
+      <option>All Subjects</option>
+      <option>Mathematics</option>
+      <option>Science / Physics</option>
+      <option>Chemistry</option>
+      <option>Biology</option>
+      <option>Hindi</option>
+      <option>English</option>
+      <option>Social Science</option>
+      <option>Economics</option>
+      <option>History</option>
+    </select>
+    <select aria-label="Type फ़िल्टर">
+      <option>All Types</option>
+      <option>Notes</option>
+      <option>NCERT Solutions</option>
+      <option>Previous Year Papers</option>
+      <option>Sample Papers</option>
+      <option>Formula Sheet</option>
+      <option>MCQ Test</option>
+    </select>
+    <button class="btn btn-primary" onclick="performSearch()">खोजें</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     FEATURES STRIP
+     ============================================================ -->
+<div class="features-strip" role="complementary" aria-label="प्लेटफॉर्म की विशेषताएं">
+  <div class="container">
+    <div class="feature-item">
+      <div class="icon">📖</div>
+      <h3>Chapter-wise Notes</h3>
+      <p>हर Chapter के Detailed Notes हिंदी और English में</p>
+    </div>
+    <div class="feature-item">
+      <div class="icon">✅</div>
+      <h3>MCQ Practice Tests</h3>
+      <p>Auto-scoring के साथ 1000+ Practice Tests</p>
+    </div>
+    <div class="feature-item">
+      <div class="icon">📥</div>
+      <h3>Free PDF Download</h3>
+      <p>सभी Study Materials Free में Download करें</p>
+    </div>
+    <div class="feature-item">
+      <div class="icon">🏆</div>
+      <h3>Progress Tracking</h3>
+      <p>अपनी Progress Track करें और आगे बढ़ें</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     POPULAR SUBJECTS
+     ============================================================ -->
+<section class="section" id="courses" aria-labelledby="subjectsHeading">
+  <div class="container">
+    <div class="sec-head">
+      <div class="tag">📚 Popular Subjects</div>
+      <h2 id="subjectsHeading" class="hindi">लोकप्रिय विषय</h2>
+      <p>भारत के सभी Boards के सबसे ज़रूरी विषयों की तैयारी करें</p>
+    </div>
+    <div class="grid-4" role="list">
+      <div class="subject-card" role="listitem" onclick="showToast('info','📚 Mathematics के Notes लोड हो रहे हैं...')" tabindex="0">
+        <div class="subject-icon">📐</div>
+        <h3>Mathematics</h3>
+        <p>2,400+ Chapters</p>
+      </div>
+      <div class="subject-card" role="listitem" onclick="showToast('info','🔬 Science के Notes लोड हो रहे हैं...')" tabindex="0">
+        <div class="subject-icon">🔬</div>
+        <h3>Science</h3>
+        <p>1,800+ Chapters</p>
+      </div>
+      <div class="subject-card" role="listitem" onclick="showToast('info','📝 Hindi Notes लोड हो रहे हैं...')" tabindex="0">
+        <div class="subject-icon">📝</div>
+        <h3>Hindi</h3>
+        <p>1,200+ Chapters</p>
+      </div>
+      <div class="subject-card" role="listitem" onclick="showToast('info','🌍 Social Science Notes लोड हो रहे हैं...')" tabindex="0">
+        <div class="subject-icon">🌍</div>
+        <h3>Social Science</h3>
+        <p>1,500+ Chapters</p>
+      </div>
+      <div class="subject-card" role="listitem" onclick="showToast('info','🏷️ English Notes लोड हो रहे हैं...')" tabindex="0">
+        <div class="subject-icon">🏷️</div>
+        <h3>English</h3>
+        <p>900+ Chapters</p>
+      </div>
+      <div class="subject-card" role="listitem" onclick="showToast('info','⚗️ Chemistry Notes लोड हो रहे हैं...')" tabindex="0">
+        <div class="subject-icon">⚗️</div>
+        <h3>Chemistry</h3>
+        <p>1,100+ Chapters</p>
+      </div>
+      <div class="subject-card" role="listitem" onclick="showToast('info','🧬 Biology Notes लोड हो रहे हैं...')" tabindex="0">
+        <div class="subject-icon">🧬</div>
+        <h3>Biology</h3>
+        <p>980+ Chapters</p>
+      </div>
+      <div class="subject-card" role="listitem" onclick="showToast('info','💰 Economics Notes लोड हो रहे हैं...')" tabindex="0">
+        <div class="subject-icon">💰</div>
+        <h3>Economics</h3>
+        <p>650+ Chapters</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ============================================================
+     STUDY MATERIALS
+     ============================================================ -->
+<section class="section" id="materials" aria-labelledby="materialsHeading">
+  <div class="container">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem">
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="tag">📄 Study Library</div>
+        <h2 id="materialsHeading" class="hindi">अध्ययन सामग्री</h2>
+        <p>Chapter-wise Notes, NCERT Solutions, Previous Year Papers और बहुत कुछ</p>
+      </div>
+      <a href="#" class="view-all">सभी देखें →</a>
+    </div>
+    <div class="board-chips" role="group" aria-label="Board फ़िल्टर">
+      <button class="chip active" onclick="filterChip(this,'all')">सभी</button>
+      <button class="chip" onclick="filterChip(this,'cbse')">CBSE</button>
+      <button class="chip" onclick="filterChip(this,'icse')">ICSE</button>
+      <button class="chip" onclick="filterChip(this,'up')">UP Board</button>
+      <button class="chip" onclick="filterChip(this,'mp')">MP Board</button>
+      <button class="chip" onclick="filterChip(this,'raj')">Rajasthan</button>
+      <button class="chip" onclick="filterChip(this,'ncert')">NCERT</button>
+    </div>
+    <div class="grid-3" id="materialsGrid" role="list">
+
+      <!-- CARD 1 -->
+      <article class="card" role="listitem" data-board="cbse">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem">
+          <div>
+            <span class="card-badge badge-blue">CBSE</span>
+            <span class="card-badge badge-gold" style="margin-left:.4rem">Class 10</span>
+          </div>
+          <button class="bookmark-btn" onclick="toggleBookmark(this)" aria-label="Bookmark करें" title="Bookmark करें">🔖</button>
+        </div>
+        <div class="card-icon" style="background:#EEF2FF">📐</div>
+        <h3>Mathematics – Real Numbers</h3>
+        <p>Chapter 1 के सभी concepts, Theorems और Solved Examples के साथ।</p>
+        <div class="card-meta">
+          <span>📚 Chapter 1</span>
+          <span>📅 15 Jan 2025</span>
+          <span>📥 PDF</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn-sm primary" onclick="downloadPDF(this,'Maths Real Numbers')">📥 Download</button>
+          <button class="btn-sm outline" onclick="showToast('info','📖 PDF Reader में खुल रहा है...')">👁 Preview</button>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="card" role="listitem" data-board="ncert">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem">
+          <div>
+            <span class="card-badge badge-green">NCERT</span>
+            <span class="card-badge badge-gold" style="margin-left:.4rem">Class 12</span>
+          </div>
+          <button class="bookmark-btn" onclick="toggleBookmark(this)" aria-label="Bookmark करें">🔖</button>
+        </div>
+        <div class="card-icon" style="background:#ECFDF5">⚗️</div>
+        <h3>Chemistry – p-Block Elements</h3>
+        <p>NCERT Solutions के साथ p-Block Elements के सभी महत्वपूर्ण प्रश्न।</p>
+        <div class="card-meta">
+          <span>📚 Chapter 7</span>
+          <span>📅 10 Jan 2025</span>
+          <span>📥 PDF</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn-sm primary" onclick="downloadPDF(this,'Chemistry p-Block')">📥 Download</button>
+          <button class="btn-sm outline" onclick="showToast('info','📖 PDF Reader में खुल रहा है...')">👁 Preview</button>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="card" role="listitem" data-board="up">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem">
+          <div>
+            <span class="card-badge badge-purple">UP Board</span>
+            <span class="card-badge badge-gold" style="margin-left:.4rem">Class 10</span>
+          </div>
+          <button class="bookmark-btn" onclick="toggleBookmark(this)" aria-label="Bookmark करें">🔖</button>
+        </div>
+        <div class="card-icon" style="background:#F5F3FF">📝</div>
+        <h3>Hindi – Pad Parichay & Vakya</h3>
+        <p>UP Board Class 10 Hindi Grammar के सभी महत्वपूर्ण Topics।</p>
+        <div class="card-meta">
+          <span>📚 Grammar</span>
+          <span>📅 8 Jan 2025</span>
+          <span>📥 PDF</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn-sm primary" onclick="downloadPDF(this,'Hindi Grammar UP Board')">📥 Download</button>
+          <button class="btn-sm outline" onclick="showToast('info','📖 PDF Reader में खुल रहा है...')">👁 Preview</button>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="card" role="listitem" data-board="cbse">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem">
+          <div>
+            <span class="card-badge badge-red">Previous Year</span>
+            <span class="card-badge badge-gold" style="margin-left:.4rem">Class 12</span>
+          </div>
+          <button class="bookmark-btn" onclick="toggleBookmark(this)" aria-label="Bookmark करें">🔖</button>
+        </div>
+        <div class="card-icon" style="background:#FEF2F2">📋</div>
+        <h3>CBSE Physics 2024 Question Paper</h3>
+        <p>CBSE 2024 Board Exam का पूरा Physics Question Paper with Answers।</p>
+        <div class="card-meta">
+          <span>📚 Full Paper</span>
+          <span>📅 5 Jan 2025</span>
+          <span>📥 PDF</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn-sm primary" onclick="downloadPDF(this,'Physics 2024 Paper')">📥 Download</button>
+          <button class="btn-sm outline" onclick="showToast('info','📖 PDF Reader में खुल रहा है...')">👁 Preview</button>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="card" role="listitem" data-board="icse">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem">
+          <div>
+            <span class="card-badge badge-blue">ICSE</span>
+            <span class="card-badge badge-gold" style="margin-left:.4rem">Class 9</span>
+          </div>
+          <button class="bookmark-btn" onclick="toggleBookmark(this)" aria-label="Bookmark करें">🔖</button>
+        </div>
+        <div class="card-icon" style="background:#EEF2FF">🌍</div>
+        <h3>Geography – Map Work & Climate</h3>
+        <p>ICSE Class 9 Geography के Map Skills और Climate Chapters।</p>
+        <div class="card-meta">
+          <span>📚 Chapter 3-4</span>
+          <span>📅 2 Jan 2025</span>
+          <span>📥 PDF</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn-sm primary" onclick="downloadPDF(this,'Geography ICSE')">📥 Download</button>
+          <button class="btn-sm outline" onclick="showToast('info','📖 PDF Reader में खुल रहा है...')">👁 Preview</button>
+        </div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="card" role="listitem" data-board="ncert">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem">
+          <div>
+            <span class="card-badge badge-green">NCERT</span>
+            <span class="card-badge badge-gold" style="margin-left:.4rem">Class 11</span>
+          </div>
+          <button class="bookmark-btn" onclick="toggleBookmark(this)" aria-label="Bookmark करें">🔖</button>
+        </div>
+        <div class="card-icon" style="background:#ECFDF5">🧬</div>
+        <h3>Biology – Cell Structure & Functions</h3>
+        <p>NCERT Biology Chapter 8 के Detailed Notes, Diagrams और MCQs।</p>
+        <div class="card-meta">
+          <span>📚 Chapter 8</span>
+          <span>📅 28 Dec 2024</span>
+          <span>📥 PDF</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn-sm primary" onclick="downloadPDF(this,'Biology Cell Structure')">📥 Download</button>
+          <button class="btn-sm outline" onclick="showToast('info','📖 PDF Reader में खुल रहा है...')">👁 Preview</button>
+        </div>
+      </article>
+
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <button class="btn btn-outline btn-lg" onclick="showToast('info','📚 और अधिक Materials लोड हो रहे हैं...')">
+        📚 और अधिक Materials देखें
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MCQ / EXAM SECTION
+     ============================================================ -->
+<section class="section" id="quiz" style="background:var(--bg2)" aria-labelledby="quizHeading">
+  <div class="container">
+    <div class="sec-head text-center">
+      <div class="tag">✏️ Online Tests</div>
+      <h2 id="quizHeading" class="hindi">MCQ Practice Tests</h2>
+      <p style="margin:0 auto">Chapter-wise तैयारी करें और अपना Score जानें — Instant Results के साथ</p>
+    </div>
+    <div class="exam-grid">
+      <div class="exam-sidebar">
+        <div class="exam-sidebar-header">
+          <h3>📋 Test Series</h3>
+          <p>Board और Class के अनुसार Tests चुनें</p>
+        </div>
+        <div class="exam-list" role="list">
+          <div class="exam-item" role="listitem" onclick="openModal('quizModal')" tabindex="0">
+            <div class="exam-item-icon" style="background:#EEF2FF">📐</div>
+            <div class="exam-item-text">
+              <h4>Maths – Quadratic Equations</h4>
+              <p>CBSE Class 10 • 20 Questions • 30 min</p>
+            </div>
+          </div>
+          <div class="exam-item" role="listitem" onclick="openModal('quizModal')" tabindex="0">
+            <div class="exam-item-icon" style="background:#ECFDF5">🔬</div>
+            <div class="exam-item-text">
+              <h4>Science – Light & Optics</h4>
+              <p>CBSE Class 10 • 25 Questions • 35 min</p>
+            </div>
+          </div>
+          <div class="exam-item" role="listitem" onclick="openModal('quizModal')" tabindex="0">
+            <div class="exam-item-icon" style="background:#F5F3FF">⚗️</div>
+            <div class="exam-item-text">
+              <h4>Chemistry – Chemical Bonding</h4>
+              <p>CBSE Class 11 • 30 Questions • 40 min</p>
+            </div>
+          </div>
+          <div class="exam-item" role="listitem" onclick="openModal('quizModal')" tabindex="0">
+            <div class="exam-item-icon" style="background:#FFF3DC">📝</div>
+            <div class="exam-item-text">
+              <h4>Hindi – Vyakaran Full Test</h4>
+              <p>UP Board Class 10 • 40 Questions • 45 min</p>
+            </div>
+          </div>
+          <div class="exam-item" role="listitem" onclick="openModal('quizModal')" tabindex="0">
+            <div class="exam-item-icon" style="background:#FEF2F2">🌍</div>
+            <div class="exam-item-text">
+              <h4>SST – Indian History Mock Test</h4>
+              <p>CBSE Class 9 • 50 Questions • 60 min</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="grid-2" role="list">
+          <div class="card" role="listitem" style="background:linear-gradient(135deg,var(--royal),var(--navy));border:none;color:#fff">
+            <div style="font-size:2rem;margin-bottom:.75rem">🏆</div>
+            <h3 style="color:#fff;margin-bottom:.4rem">Daily Challenge</h3>
+            <p style="color:rgba(255,255,255,.8);font-size:.88rem">आज का Special Quiz – 10 Questions</p>
+            <button class="btn btn-gold btn-sm" style="margin-top:1rem" onclick="openModal('quizModal')">अभी खेलें →</button>
+          </div>
+          <div class="card" role="listitem">
+            <div style="font-size:2rem;margin-bottom:.75rem">📊</div>
+            <h3>आपकी Progress</h3>
+            <p style="font-size:.88rem">Login करके अपनी Test History और Progress देखें</p>
+            <button class="btn btn-primary btn-sm" style="margin-top:1rem" onclick="openModal('loginModal')">Login करें →</button>
+          </div>
+          <div class="card" role="listitem">
+            <div style="font-size:2rem;margin-bottom:.75rem">📅</div>
+            <h3 class="hindi">Study Planner</h3>
+            <p style="font-size:.88rem">अपनी पढ़ाई को Organize करें और Target Set करें</p>
+            <button class="btn btn-outline btn-sm" style="margin-top:1rem" onclick="showToast('info','📅 Study Planner लोड हो रहा है...')">खोलें →</button>
+          </div>
+          <div class="card" role="listitem">
+            <div style="font-size:2rem;margin-bottom:.75rem">📱</div>
+            <h3>Offline Reading</h3>
+            <p style="font-size:.88rem">Materials Download करें और बिना Internet पढ़ें</p>
+            <button class="btn btn-outline btn-sm" style="margin-top:1rem" onclick="showToast('info','📱 App जल्द आ रहा है!')">और जानें →</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1.25rem">
+          <h3 style="margin-bottom:1rem">📈 Platform Stats — आज</h3>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+            <div style="text-align:center;padding:.75rem;background:var(--bg2);border-radius:var(--radius-sm)">
+              <div style="font-size:1.5rem;font-weight:800;color:var(--royal);font-family:'Inter',sans-serif">1,247</div>
+              <div style="font-size:.78rem;color:var(--text3)">Tests Attempted</div>
+            </div>
+            <div style="text-align:center;padding:.75rem;background:var(--bg2);border-radius:var(--radius-sm)">
+              <div style="font-size:1.5rem;font-weight:800;color:#059669;font-family:'Inter',sans-serif">3,891</div>
+              <div style="font-size:.78rem;color:var(--text3)">PDFs Downloaded</div>
+            </div>
+            <div style="text-align:center;padding:.75rem;background:var(--bg2);border-radius:var(--radius-sm)">
+              <div style="font-size:1.5rem;font-weight:800;color:var(--gold);font-family:'Inter',sans-serif">8,420</div>
+              <div style="font-size:.78rem;color:var(--text3)">Active Students</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROGRESS TRACKER
+     ============================================================ -->
+<section class="progress-section" aria-labelledby="progressHeading">
+  <div class="container progress-inner">
+    <div class="progress-text">
+      <div class="tag" style="background:rgba(245,166,35,.2);color:var(--gold)">📈 Progress Tracker</div>
+      <h2 id="progressHeading" class="hindi" style="color:#fff;margin:.5rem 0 .75rem">अपनी पढ़ाई को<br>Track करें</h2>
+      <p style="color:rgba(255,255,255,.75)">Login करने के बाद अपनी Chapter-wise Progress, Test Scores और Daily Study Time देखें।</p>
+      <button class="btn btn-gold btn-lg" style="margin-top:1.5rem" onclick="openModal('registerModal')">
+        🚀 अभी Register करें — Free!
+      </button>
+    </div>
+    <div class="progress-visual" aria-label="Sample Progress Chart">
+      <h3 style="color:#fff;margin-bottom:1.25rem;font-size:.95rem">Sample Student Progress</h3>
+      <div class="prog-item">
+        <div class="prog-label"><span>Mathematics</span><strong>78%</strong></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:78%" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-label"><span>Science</span><strong>65%</strong></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:65%" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-label"><span>Hindi</span><strong>90%</strong></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:90%" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-label"><span>Social Science</span><strong>52%</strong></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:52%" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-label"><span>English</span><strong>83%</strong></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:83%" role="progressbar" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ANNOUNCEMENTS
+     ============================================================ -->
+<section class="section" id="announcements" aria-labelledby="announceHeading">
+  <div class="container">
+    <div class="sec-head">
+      <div class="tag">📢 Latest News</div>
+      <h2 id="announceHeading" class="hindi">शैक्षिक सूचनाएं</h2>
+      <p>CBSE, State Board और NCERT की ताज़ा खबरें</p>
+    </div>
+    <div class="announce-cards" role="list">
+      <article class="announce-card" role="listitem">
+        <div class="a-icon">📋</div>
+        <div>
+          <div class="card-badge badge-blue" style="margin-bottom:.35rem">CBSE</div>
+          <div class="a-title">CBSE Board Exam 2025 की Datesheet जारी</div>
+          <div class="a-desc">CBSE ने Class 10 और 12 की Board Exams की तारीखें घोषित कर दी हैं। परीक्षा फरवरी 2025 से शुरू होगी।</div>
+          <div class="a-date">📅 15 January 2025</div>
+        </div>
+      </article>
+      <article class="announce-card" role="listitem">
+        <div class="a-icon">📚</div>
+        <div>
+          <div class="card-badge badge-green" style="margin-bottom:.35rem">NCERT</div>
+          <div class="a-title">NCERT ने Class 10 Maths की नई किताब जारी की</div>
+          <div class="a-desc">NCERT ने 2025 के लिए Class 10 Mathematics की Updated Textbook जारी की है। नए Chapter शामिल।</div>
+          <div class="a-date">📅 10 January 2025</div>
+        </div>
+      </article>
+      <article class="announce-card" role="listitem">
+        <div class="a-icon">🎯</div>
+        <div>
+          <div class="card-badge badge-purple" style="margin-bottom:.35rem">UP Board</div>
+          <div class="a-title">UP Board परीक्षा 2025 – Model Papers उपलब्ध</div>
+          <div class="a-desc">UP Madhyamik Shiksha Parishad ने Class 10 और 12 के Model Papers जारी किए। Free Download करें।</div>
+          <div class="a-date">📅 8 January 2025</div>
+        </div>
+      </article>
+      <article class="announce-card" role="listitem">
+        <div class="a-icon">🏆</div>
+        <div>
+          <div class="card-badge badge-gold" style="margin-bottom:.35rem">Scholarship</div>
+          <div class="a-title">PM Scholarship 2025 के लिए आवेदन शुरू</div>
+          <div class="a-desc">PM National Scholarship Scheme 2025 के लिए आवेदन प्रक्रिया शुरू हो गई है। अंतिम तारीख 31 March 2025।</div>
+          <div class="a-date">📅 5 January 2025</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="section testimonials" id="testimonials" aria-labelledby="testimonialHeading">
+  <div class="container">
+    <div class="sec-head text-center">
+      <div class="tag">💬 Student Reviews</div>
+      <h2 id="testimonialHeading" class="hindi">विद्यार्थियों की राय</h2>
+      <p style="margin:0 auto">वास्तविक छात्रों के अनुभव — जो EduNexa India से पढ़कर सफल हुए</p>
+    </div>
+    <div class="grid-3" role="list">
+      <div class="testimonial-card" role="listitem">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="t-text hindi">EduNexa India से CBSE Class 10 की तैयारी बहुत आसान हो गई। Chapter-wise Notes और MCQ Tests ने मुझे 95% लाने में मदद की।</p>
+        <div class="t-author">
+          <div class="t-avatar" style="background:var(--royal)">अ</div>
+          <div>
+            <div class="t-name">अनीता शर्मा</div>
+            <div class="t-info">Class 10, CBSE • Delhi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card" role="listitem">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="t-text hindi">UP Board के लिए Hindi और Science के Notes बहुत अच्छे हैं। Free PDF Download की सुविधा बहुत काम आई। बहुत अच्छा Platform है!</p>
+        <div class="t-author">
+          <div class="t-avatar" style="background:#059669">र</div>
+          <div>
+            <div class="t-name">राहुल यादव</div>
+            <div class="t-info">Class 12, UP Board • Lucknow</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card" role="listitem">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="t-text hindi">NCERT Solutions यहाँ इतने clearly explain किए गए हैं कि मुझे Tuition की ज़रूरत ही नहीं पड़ी। Daily Quiz बहुत helpful है।</p>
+        <div class="t-author">
+          <div class="t-avatar" style="background:#7C3AED">प</div>
+          <div>
+            <div class="t-name">प्रिया गुप्ता</div>
+            <div class="t-info">Class 11, CBSE Science • Jaipur</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="section" id="about" aria-labelledby="aboutHeading">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:3rem">
+      <div>
+        <div class="tag">ℹ️ हमारे बारे में</div>
+        <h2 id="aboutHeading" class="hindi" style="margin:.5rem 0 1rem">EduNexa India क्यों?</h2>
+        <p style="margin-bottom:1rem">EduNexa India भारत का एक Premium Education Platform है जो हर विद्यार्थी को उसकी भाषा में, उसके Board के अनुसार पढ़ाई करने का मौका देता है।</p>
+        <p style="margin-bottom:1.5rem">हमारा लक्ष्य है कि Quality Education हर गाँव, हर शहर के हर बच्चे तक पहुँचे — बिल्कुल Free में।</p>
+        <div class="grid-2" style="gap:.75rem">
+          <div class="card" style="padding:1rem">
+            <div style="font-size:1.5rem;margin-bottom:.35rem">🆓</div>
+            <h4>100% Free</h4>
+            <p style="font-size:.82rem">सभी Study Materials Free</p>
+          </div>
+          <div class="card" style="padding:1rem">
+            <div style="font-size:1.5rem;margin-bottom:.35rem">🌐</div>
+            <h4>All India</h4>
+            <p style="font-size:.82rem">36 Boards, 28 States Cover</p>
+          </div>
+          <div class="card" style="padding:1rem">
+            <div style="font-size:1.5rem;margin-bottom:.35rem">📱</div>
+            <h4>Mobile First</h4>
+            <p style="font-size:.82rem">Phone पर भी Perfect Experience</p>
+          </div>
+          <div class="card" style="padding:1rem">
+            <div style="font-size:1.5rem;margin-bottom:.35rem">🔒</div>
+            <h4>Secure & Safe</h4>
+            <p style="font-size:.82rem">आपका Data Safe है</p>
+          </div>
+        </div>
+      </div>
+      <div style="background:linear-gradient(135deg,var(--royal),var(--navy));border-radius:var(--radius);padding:2.5rem;color:#fff">
+        <h3 style="color:#fff;margin-bottom:1.5rem;font-size:1.3rem" class="hindi">🎯 हमारा Mission</h3>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div style="display:flex;gap:.75rem;align-items:flex-start">
+            <span style="font-size:1.2rem;flex-shrink:0">📚</span>
+            <div><strong style="color:#fff;display:block;margin-bottom:.2rem">Quality Education for All</strong><span style="color:rgba(255,255,255,.75);font-size:.88rem">हर बच्चे को उसकी भाषा में Education मिले</span></div>
+          </div>
+          <div style="display:flex;gap:.75rem;align-items:flex-start">
+            <span style="font-size:1.2rem;flex-shrink:0">🤝</span>
+            <div><strong style="color:#fff;display:block;margin-bottom:.2rem">Teacher & Student Connect</strong><span style="color:rgba(255,255,255,.75);font-size:.88rem">Teachers और Students एक Platform पर</span></div>
+          </div>
+          <div style="display:flex;gap:.75rem;align-items:flex-start">
+            <span style="font-size:1.2rem;flex-shrink:0">🏆</span>
+            <div><strong style="color:#fff;display:block;margin-bottom:.2rem">Exam Excellence</strong><span style="color:rgba(255,255,255,.75);font-size:.88rem">Board Exams में Top Results के लिए तैयारी</span></div>
+          </div>
+          <div style="display:flex;gap:.75rem;align-items:flex-start">
+            <span style="font-size:1.2rem;flex-shrink:0">🌱</span>
+            <div><strong style="color:#fff;display:block;margin-bottom:.2rem">Lifelong Learning</strong><span style="color:rgba(255,255,255,.75);font-size:.88rem">सीखने की आदत जीवनभर के लिए</span></div>
+          </div>
+        </div>
+        <button class="btn btn-gold btn-lg" style="margin-top:1.75rem;width:100%" onclick="openModal('registerModal')">
+          🚀 Free Registration
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-mark">EN</div>
+          <div class="logo-text">EduNexa India<span>ज्ञान से सफलता की नई उड़ान</span></div>
+        </div>
+        <p>भारत का सबसे बड़ा Education Platform। CBSE, ICSE, State Boards – सभी के लिए Free Study Materials, MCQ Tests और बहुत कुछ।</p>
+        <div class="social-links" style="margin-top:1rem">
+          <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          <a href="#" class="social-link" aria-label="Telegram">✈</a>
+          <a href="#" class="social-link" aria-label="Instagram">📷</a>
+          <a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#courses">📚 कोर्स</a></li>
+          <li><a href="#materials">📄 Study Materials</a></li>
+          <li><a href="#quiz">✏️ MCQ Tests</a></li>
+          <li><a href="#announcements">📢 सूचनाएं</a></li>
+          <li><a href="#about">ℹ️ हमारे बारे में</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Boards</h4>
+        <ul>
+          <li><a href="#">CBSE</a></li>
+          <li><a href="#">ICSE / ISC</a></li>
+          <li><a href="#">UP Board</a></li>
+          <li><a href="#">MP Board</a></li>
+          <li><a href="#">Rajasthan Board</a></li>
+          <li><a href="#">Maharashtra Board</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Disclaimer</a></li>
+          <li><a href="#">Feedback</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 EduNexa India. All Rights Reserved. | Designed with ❤️ for Indian Students</span>
+      <span>🇮🇳 Made in India | ज्ञान से सफलता की नई उड़ान</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     MODAL – MCQ QUIZ
+     ============================================================ -->
+<div class="modal-overlay" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="quizModalTitle">✏️ MCQ Practice Test — Mathematics</h3>
+      <button class="modal-close" onclick="closeModal('quizModal')" aria-label="बंद करें">✕</button>
+    </div>
+    <div class="modal-body" id="quizBody">
+      <!-- Quiz content injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- MODAL – LOGIN -->
+<div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="loginModalTitle">🔐 Student Login</h3>
+      <button class="modal-close" onclick="closeModal('loginModal')" aria-label="बंद करें">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info">
+        🛈 <strong>Demo Mode:</strong> Backend connect नहीं है। यह एक Frontend demonstration है।
+      </div>
+      <div class="form-group">
+        <label for="loginEmail">Email या Mobile Number</label>
+        <input type="email" id="loginEmail" placeholder="आपका Email दर्ज करें">
+      </div>
+      <div class="form-group">
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" placeholder="Password दर्ज करें">
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:.7rem" onclick="simulateLogin()">
+        🔐 Login करें
+      </button>
+      <div class="form-divider"><span>या</span></div>
+      <button class="btn btn-outline" style="width:100%;justify-content:center;padding:.65rem" onclick="showToast('info','Google Login जल्द आएगा!')">
+        🌐 Google से Login करें
+      </button>
+      <div class="form-info">
+        Account नहीं है? <a href="#" onclick="closeModal('loginModal');openModal('registerModal')">Register करें</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL – REGISTER -->
+<div class="modal-overlay" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="registerModalTitle">🎓 Student Registration — Free</h3>
+      <button class="modal-close" onclick="closeModal('registerModal')" aria-label="बंद करें">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info">
+        🛈 <strong>Demo Mode:</strong> Registration form का Frontend demonstration। Backend setup के बाद Data save होगा।
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="regFirst">पहला नाम *</label>
+          <input type="text" id="regFirst" placeholder="पहला नाम">
+        </div>
+        <div class="form-group">
+          <label for="regLast">अंतिम नाम *</label>
+          <input type="text" id="regLast" placeholder="अंतिम नाम">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="regEmail">Email *</label>
+        <input type="email" id="regEmail" placeholder="आपका Email">
+      </div>
+      <div class="form-group">
+        <label for="regMobile">Mobile Number *</label>
+        <input type="tel" id="regMobile" placeholder="+91 XXXXXXXXXX">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="regState">राज्य *</label>
+          <select id="regState">
+            <option value="">राज्य चुनें</option>
+            <option>उत्तर प्रदेश</option><option>मध्य प्रदेश</option>
+            <option>राजस्थान</option><option>महाराष्ट्र</option>
+            <option>बिहार</option><option>दिल्ली</option>
+            <option>गुजरात</option><option>हरियाणा</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="regBoard">Board *</label>
+          <select id="regBoard">
+            <option value="">Board चुनें</option>
+            <option>CBSE</option><option>ICSE / ISC</option>
+            <option>UP Board</option><option>MP Board</option>
+            <option>Rajasthan Board</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="regClass">Class *</label>
+          <select id="regClass">
+            <option value="">Class चुनें</option>
+            <option>Class 9</option><option>Class 10</option>
+            <option>Class 11</option><option>Class 12</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="regPass">Password *</label>
+          <input type="password" id="regPass" placeholder="कम से कम 8 अक्षर">
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:.7rem" onclick="simulateRegister()">
+        🚀 Free Registration करें
+      </button>
+      <div class="form-info">
+        पहले से Account है? <a href="#" onclick="closeModal('registerModal');openModal('loginModal')">Login करें</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ============================================================
+   THEME TOGGLE
+   ============================================================ */
+const themeToggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+let dark = localStorage.getItem('theme') === 'dark';
+applyTheme();
+
+themeToggle.addEventListener('click', () => {
+  dark = !dark;
+  localStorage.setItem('theme', dark ? 'dark' : 'light');
+  applyTheme();
+});
+
+function applyTheme() {
+  html.setAttribute('data-theme', dark ? 'dark' : 'light');
+  themeToggle.textContent = dark ? '☀️' : '🌙';
+}
+
+/* ============================================================
+   NAVBAR SCROLL
+   ============================================================ */
+const navbar = document.getElementById('navbar');
+const scrollTopBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 10);
+  scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+});
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+function openModal(id) {
+  const m = document.getElementById(id);
+  m.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (id === 'quizModal') initQuiz();
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) closeModal(o.id); });
+});
+
+// ESC key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id));
+  }
+});
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(type, msg) {
+  const container = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  const icons = {success:'✅', error:'❌', info:'ℹ️'};
+  t.innerHTML = `<span>${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  container.appendChild(t);
+  setTimeout(() => {
+    t.style.animation = 'fadeOut .3s ease forwards';
+    setTimeout(() => t.remove(), 300);
+  }, 3200);
+}
+
+/* ============================================================
+   BOARD FILTER CHIPS
+   ============================================================ */
+function filterChip(el, board) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('#materialsGrid .card').forEach(card => {
+    if (board === 'all') {
+      card.style.display = '';
+    } else {
+      card.style.display = (card.dataset.board === board) ? '' : 'none';
+    }
+  });
+  showToast('info', `🔍 ${el.textContent} materials दिखाए जा रहे हैं`);
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+function performSearch() {
+  const q = document.getElementById('mainSearch').value.trim();
+  if (!q) { showToast('error','⚠️ कृपया कुछ खोजें'); return; }
+  showToast('info',`🔍 "${q}" के लिए परिणाम खोजे जा रहे हैं...`);
+}
+
+function liveSearch(val) {
+  if (val.length < 2) return;
+  // In production: debounced API call
+}
+
+function quickSearch() {
+  const state = document.getElementById('qs-state').value;
+  const board = document.getElementById('qs-board').value;
+  const cls = document.getElementById('qs-class').value;
+  if (!state && !board && !cls) {
+    showToast('error','⚠️ कृपया कम से कम एक विकल्प चुनें');
+    return;
+  }
+  const parts = [state, board, cls].filter(Boolean).join(' › ');
+  showToast('info', `📚 ${parts} के लिए Materials खोजे जा रहे हैं...`);
+  document.getElementById('materials').scrollIntoView({behavior:'smooth'});
+}
+
+function filterContent(type, val) {
+  if (val) showToast('info', `🔍 ${val} चुना गया`);
+}
+
+/* ============================================================
+   BOOKMARKS
+   ============================================================ */
+function toggleBookmark(btn) {
+  const saved = btn.classList.toggle('saved');
+  showToast('success', saved ? '🔖 Bookmark में जोड़ा गया!' : '🗑 Bookmark हटाया गया');
+}
+
+/* ============================================================
+   PDF DOWNLOAD (Simulated)
+   ============================================================ */
+function downloadPDF(btn, name) {
+  const orig = btn.textContent;
+  btn.textContent = '⏳ Preparing...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✅ Done!';
+    showToast('success', `📥 "${name}" Download शुरू हुआ! (Demo)`);
+    setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 2000);
+  }, 1200);
+}
+
+/* ============================================================
+   AUTH SIMULATION
+   ============================================================ */
+function simulateLogin() {
+  const email = document.getElementById('loginEmail').value;
+  const pass = document.getElementById('loginPass').value;
+  if (!email || !pass) { showToast('error','⚠️ Email और Password दर्ज करें'); return; }
+  if (!email.includes('@')) { showToast('error','⚠️ Valid Email दर्ज करें'); return; }
+  showToast('info','🔄 Login हो रहा है...');
+  setTimeout(() => {
+    closeModal('loginModal');
+    showToast('success','✅ Login सफल! Welcome to EduNexa India 🎓 (Demo)');
+  }, 1200);
+}
+
+function simulateRegister() {
+  const first = document.getElementById('regFirst').value;
+  const email = document.getElementById('regEmail').value;
+  const pass = document.getElementById('regPass').value;
+  const state = document.getElementById('regState').value;
+  const board = document.getElementById('regBoard').value;
+  if (!first || !email || !pass) { showToast('error','⚠️ सभी ज़रूरी Fields भरें'); return; }
+  if (!email.includes('@')) { showToast('error','⚠️ Valid Email दर्ज करें'); return; }
+  if (pass.length < 8) { showToast('error','⚠️ Password कम से कम 8 अक्षर का हो'); return; }
+  if (!state || !board) { showToast('error','⚠️ राज्य और Board चुनें'); return; }
+  showToast('info','🔄 Registration हो रहा है...');
+  setTimeout(() => {
+    closeModal('registerModal');
+    showToast('success',`🎉 ${first} जी, EduNexa India में आपका स्वागत है! (Demo)`);
+  }, 1500);
+}
+
+/* ============================================================
+   MCQ QUIZ ENGINE
+   ============================================================ */
+const questions = [
+  {
+    q: 'यदि α और β समीकरण x² – 5x + 6 = 0 के मूल हैं, तो α + β का मान क्या होगा?',
+    opts: ['5','6','-5','-6'],
+    ans: 0,
+    exp: 'Vieta\'s formula के अनुसार, sum of roots (α + β) = -b/a = 5/1 = 5'
+  },
+  {
+    q: 'निम्नलिखित में से कौन सी संख्या अपरिमेय (Irrational) है?',
+    opts: ['√9','√16','√25','√2'],
+    ans: 3,
+    exp: '√2 ≈ 1.414... एक non-terminating, non-repeating decimal है, इसलिए यह अपरिमेय है।'
+  },
+  {
+    q: 'एक वृत्त की परिधि 44 cm है। उसकी त्रिज्या (Radius) क्या होगी?',
+    opts: ['7 cm','14 cm','3.5 cm','21 cm'],
+    ans: 0,
+    exp: 'परिधि = 2πr → 44 = 2 × (22/7) × r → r = 44 × 7 / (2 × 22) = 7 cm'
+  },
+  {
+    q: 'यदि sin θ = 3/5, तो cos θ का मान क्या होगा?',
+    opts: ['4/5','3/4','5/3','5/4'],
+    ans: 0,
+    exp: 'sin²θ + cos²θ = 1 → (3/5)² + cos²θ = 1 → cos²θ = 1 - 9/25 = 16/25 → cos θ = 4/5'
+  },
+  {
+    q: 'AP: 2, 5, 8, 11, ... का 20वाँ पद (20th term) क्या होगा?',
+    opts: ['59','62','56','65'],
+    ans: 0,
+    exp: 'aₙ = a + (n-1)d = 2 + (20-1)×3 = 2 + 57 = 59'
+  }
+];
+
+let quizState = { current: 0, answers: new Array(questions.length).fill(-1), marked: new Set(), timer: null, timeLeft: 600, submitted: false };
+
+function initQuiz() {
+  quizState = { current: 0, answers: new Array(questions.length).fill(-1), marked: new Set(), timer: null, timeLeft: 600, submitted: false };
+  renderQuiz();
+  startTimer();
+}
+
+function startTimer() {
+  if (quizState.timer) clearInterval(quizState.timer);
+  quizState.timer = setInterval(() => {
+    quizState.timeLeft--;
+    updateTimerDisplay();
+    if (quizState.timeLeft <= 0) { clearInterval(quizState.timer); submitQuiz(); }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('quizTimer');
+  if (!el) return;
+  const m = Math.floor(quizState.timeLeft / 60);
+  const s = quizState.timeLeft % 60;
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.classList.toggle('urgent', quizState.timeLeft < 60);
+}
+
+function renderQuiz() {
+  if (quizState.submitted) return;
+  const q = questions[quizState.current];
+  const labels = ['A','B','C','D'];
+  const navBtns = questions.map((_, i) => {
+    let cls = 'q-btn';
+    if (i === quizState.current) cls += ' current';
+    else if (quizState.marked.has(i)) cls += ' marked';
+    else if (quizState.answers[i] !== -1) cls += ' answered';
+    return `<button class="${cls}" onclick="goTo(${i})" aria-label="प्रश्न ${i+1}">${i+1}</button>`;
+  }).join('');
+
+  const opts = q.opts.map((opt, i) => {
+    const sel = quizState.answers[quizState.current] === i ? ' selected' : '';
+    return `<div class="option${sel}" onclick="selectOption(${i})" role="radio" aria-checked="${sel ? 'true' : 'false'}" tabindex="0">
+      <div class="option-label">${labels[i]}</div>
+      <span>${opt}</span>
+    </div>`;
+  }).join('');
+
+  const answered = quizState.answers.filter(a => a !== -1).length;
+
+  document.getElementById('quizBody').innerHTML = `
+    <div class="quiz-timer">
+      <div>
+        <div style="font-size:.75rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:.1rem">समय शेष</div>
+        <div class="timer-display" id="quizTimer">10:00</div>
+      </div>
+      <div class="quiz-progress">
+        प्रश्न ${quizState.current + 1} / ${questions.length}<br>
+        <span style="color:var(--royal)">${answered} Answered</span> • ${quizState.marked.size} Marked
+      </div>
+    </div>
+    <div class="question-nav" role="group" aria-label="Question Navigation">${navBtns}</div>
+    <div class="question-text" id="questionText">${q.q}</div>
+    <div class="options" role="radiogroup">${opts}</div>
+    <div class="quiz-actions">
+      <div style="display:flex;gap:.5rem">
+        <button class="btn btn-outline" onclick="goTo(${quizState.current - 1})" ${quizState.current === 0 ? 'disabled' : ''}>← पिछला</button>
+        <button class="btn btn-outline" onclick="toggleMark()" style="${quizState.marked.has(quizState.current) ? 'color:var(--gold);border-color:var(--gold)' : ''}">🔖 Mark</button>
+        <button class="btn btn-outline" onclick="goTo(${quizState.current + 1})" ${quizState.current === questions.length-1 ? 'disabled' : ''}>अगला →</button>
+      </div>
+      <button class="btn btn-primary" onclick="confirmSubmit()">✅ Submit Test</button>
+    </div>
+  `;
+  updateTimerDisplay();
+}
+
+function selectOption(i) {
+  quizState.answers[quizState.current] = i;
+  renderQuiz();
+}
+
+function goTo(i) {
+  if (i < 0 || i >= questions.length) return;
+  quizState.current = i;
+  renderQuiz();
+}
+
+function toggleMark() {
+  const idx = quizState.current;
+  quizState.marked.has(idx) ? quizState.marked.delete(idx) : quizState.marked.add(idx);
+  renderQuiz();
+}
+
+function confirmSubmit() {
+  const unanswered = quizState.answers.filter(a => a === -1).length;
+  if (unanswered > 0 && !confirm(`⚠️ आपने ${unanswered} प्रश्न छोड़े हैं। क्या फिर भी Submit करना चाहते हैं?`)) return;
+  submitQuiz();
+}
+
+function submitQuiz() {
+  clearInterval(quizState.timer);
+  quizState.submitted = true;
+  const score = quizState.answers.reduce((acc, a, i) => acc + (a === questions[i].ans ? 1 : 0), 0);
+  const pct = Math.round((score / questions.length) * 100);
+  const wrongArr = quizState.answers.filter((a,i) => a !== -1 && a !== questions[i].ans).length;
+  const skipped = quizState.answers.filter(a => a === -1).length;
+
+  const labels = ['A','B','C','D'];
+  const review = questions.map((q, i) => {
+    const ua = quizState.answers[i];
+    const cls = ua === -1 ? '' : ua === q.ans ? ' correct' : ' wrong';
+    const optHtml = q.opts.map((o, j) => {
+      let oCls = 'option';
+      if (j === q.ans) oCls += ' correct';
+      else if (j === ua && ua !== q.ans) oCls += ' wrong';
+      return `<div class="${oCls}" style="cursor:default;pointer-events:none"><div class="option-label">${labels[j]}</div><span>${o}</span></div>`;
+    }).join('');
+    return `<div style="margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)">
+      <div style="font-size:.88rem;font-weight:600;color:var(--text);margin-bottom:.5rem">${i+1}. ${q.q}</div>
+      <div style="display:grid;gap:.35rem;margin-bottom:.5rem">${optHtml}</div>
+      <div style="font-size:.8rem;background:var(--bg2);padding:.6rem .8rem;border-radius:var(--radius-sm);color:var(--text2)">💡 ${q.exp}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('quizBody').innerHTML = `
+    <div class="result-box">
+      <div class="result-score">${pct}%</div>
+      <div class="result-label">आपका Score — ${score}/${questions.length} सही</div>
+      <div class="result-stats">
+        <div class="r-stat"><div class="r-stat-num" style="color:#059669">${score}</div><div class="r-stat-label">सही</div></div>
+        <div class="r-stat"><div class="r-stat-num" style="color:#DC2626">${wrongArr}</div><div class="r-stat-label">गलत</div></div>
+        <div class="r-stat"><div class="r-stat-num" style="color:var(--text3)">${skipped}</div><div class="r-stat-label">छोड़े</div></div>
+      </div>
+      <div style="padding:.7rem 1rem;border-radius:var(--radius-sm);font-weight:600;margin-bottom:1.5rem;
+        background:${pct>=80?'#ECFDF5':pct>=50?'#FFF3DC':'#FEF2F2'};
+        color:${pct>=80?'#065F46':pct>=50?'#9A6500':'#991B1B'}">
+        ${pct>=80?'🏆 Excellent! बहुत अच्छा प्रदर्शन!':pct>=50?'👍 Good! और मेहनत करें!':'📖 Review करें और फिर से कोशिश करें!'}
+      </div>
+      <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-bottom:.75rem" onclick="initQuiz()">🔄 फिर से Test दें</button>
+      <button class="btn btn-outline btn-lg" style="width:100%;justify-content:center" onclick="closeModal('quizModal')">✖ बंद करें</button>
+    </div>
+    <hr class="divider" style="margin:1.5rem 0">
+    <h3 style="margin-bottom:1.25rem">📋 उत्तर समीक्षा</h3>
+    ${review}
+  `;
+}
+
+/* ============================================================
+   PROGRESS BARS ANIMATION
+   ============================================================ */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.prog-fill').forEach(bar => {
+        const w = bar.style.width;
+        bar.style.width = '0';
+        setTimeout(() => { bar.style.width = w; }, 100);
+      });
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.progress-visual').forEach(el => observer.observe(el));
+
+/* ============================================================
+   ACTIVE NAV LINK
+   ============================================================ */
+const sections = document.querySelectorAll('section[id],div[id="materials"]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) cur = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+});
+</script>
+</body>
+</html>
